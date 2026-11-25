@@ -1,0 +1,102 @@
+name: Deploy IR Soluciones
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'web/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-irsoluciones
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: web
+
+jobs:
+  tests:
+    name: Tests y compilación
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: ⬇️ Checkout code
+        uses: actions/checkout@v4
+
+      - name: 🐘 PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: gd, intl, pdo_sqlite, zip, exif
+          coverage: none
+
+      - name: 🟢 Node 24
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: web/.nvmrc
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: 📦 Dependencias de PHP
+        run: composer install --no-interaction --prefer-dist --no-progress
+
+      - name: 🎨 Compilar estilos (Vite)
+        run: |
+          npm ci
+          npm run build
+
+      - name: ✅ Tests
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test --compact
+
+      - name: 📤 Guardar los estilos compilados
+        uses: actions/upload-artifact@v4
+        with:
+          name: build
+          path: web/public/build
+          retention-days: 1
+
+  deploy:
+    name: Deploy al VPS
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: 📥 Estilos compilados
+        uses: actions/download-artifact@v4
+        with:
+          name: build
+          path: build
+
+      - name: 🚚 Subir estilos al VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT || 2222 }}
+          source: build/*
+          target: /var/www/html/irsoluciones/web/public/build-new
+          strip_components: 1
+          rm: true
+
+      - name: 🚢 Actualizar código y desplegar
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USERNAME }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: ${{ secrets.SSH_PORT || 2222 }}
+          script: |
+            set -e
+            cd /var/www/html/irsoluciones
+            git fetch origin main
+            git reset --hard origin/main
+            bash web/scripts/deploy.sh

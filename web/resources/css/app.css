@@ -1,0 +1,191 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../../app/**/*.php';
+@source not '../fonts';
+
+/* Tipografías servidas desde el propio sitio (sin Google Fonts): menos conexiones y sin bloquear el render.
+   Solo el subconjunto latino (incluye tildes y ñ). Licencia SIL OFL en resources/fonts. */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/poppins-latin-700-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Montserrat';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('../fonts/montserrat-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+/* Fuentes de respaldo con las mismas medidas: evitan que el texto «salte» (CLS) mientras carga la tipografía. */
+@font-face {
+    font-family: 'Poppins Fallback';
+    src: local('Arial');
+    ascent-override: 93.62%;
+    descent-override: 31.21%;
+    line-gap-override: 8.92%;
+    size-adjust: 112.16%;
+}
+@font-face {
+    font-family: 'Montserrat Fallback';
+    src: local('Arial');
+    ascent-override: 85.79%;
+    descent-override: 22.25%;
+    line-gap-override: 0%;
+    size-adjust: 112.83%;
+}
+
+@theme {
+    --font-sans: 'Poppins', 'Poppins Fallback', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Montserrat', 'Montserrat Fallback', ui-sans-serif, system-ui, sans-serif;
+
+    /* Paleta oficial IR Soluciones */
+    --color-brand: #0d6efd;        /* Azul principal · confianza */
+    --color-brand-deep: #0a2e8a;   /* Azul profundo · profesionalismo */
+    --color-brand-violet: #7b2ff7; /* Violeta · crecimiento */
+    --color-brand-cyan: #22d3ee;   /* Cian · innovación y esperanza */
+
+    --color-ink: #0b1640;
+    --color-muted: #5b6687;
+    --color-line: #e3e8f4;
+    --color-surface: #f5f7fc;
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        @apply bg-surface font-sans text-ink antialiased;
+    }
+
+    h1,
+    h2,
+    h3 {
+        @apply font-display tracking-tight;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@utility bg-brand-gradient {
+    background-image: linear-gradient(135deg, #0a2e8a 0%, #0d6efd 55%, #7b2ff7 100%);
+}
+
+@utility text-brand-gradient {
+    background-image: linear-gradient(90deg, #0d6efd, #7b2ff7);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+@utility pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 font-semibold transition active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+@utility btn-primary {
+    @apply btn bg-brand-gradient text-white shadow-lg shadow-brand/25;
+}
+
+@utility btn-secondary {
+    @apply btn border border-line bg-white! text-brand-deep;
+}
+
+@utility btn-whatsapp {
+    @apply btn bg-[#25d366]! text-white;
+}
+
+@utility card {
+    @apply rounded-3xl border border-line bg-white;
+}
+
+@utility field-label {
+    @apply mb-1.5 block text-sm font-semibold text-ink;
+}
+
+@utility field {
+    @apply block min-h-12 w-full rounded-2xl border border-line bg-white px-4 text-base text-ink placeholder:text-muted focus:border-brand focus:ring-4 focus:ring-brand/15 focus:outline-none;
+}
+
+@utility field-error {
+    @apply mt-1.5 text-sm font-medium text-red-600;
+}
+
+@utility chip {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-2xl border border-line bg-white px-4 text-sm font-medium text-ink transition has-[:checked]:border-brand has-[:checked]:bg-brand/8 has-[:checked]:text-brand-deep has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand/20;
+}
+
+/* Títulos de página y de sección: una sola escala para todo el recorrido. */
+@utility page-title {
+    @apply font-display text-3xl leading-[1.08] font-extrabold tracking-tight text-balance md:text-4xl;
+}
+
+@utility section-title {
+    @apply font-display text-2xl leading-tight font-extrabold tracking-tight text-balance md:text-3xl;
+}
+
+/* Anillo cian del isotipo, usado como motivo en las bandas de marca. */
+@utility brand-ring {
+    @apply pointer-events-none absolute -z-10 rounded-full border-brand-cyan/25;
+}
+
+@layer base {
+    ::selection {
+        background-color: rgb(13 110 253 / 0.18);
+        color: var(--color-ink);
+    }
+
+    input,
+    textarea {
+        caret-color: var(--color-brand);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 2px;
+    }
+
+    a {
+        text-underline-offset: 3px;
+    }
+}
+
+/* Botón blanco sobre fondos de marca. El fondo va con !important porque algunas extensiones
+   del navegador inyectan «a { background-color: transparent }» fuera de capas y le ganan a las utilidades. */
+@utility btn-light {
+    @apply btn bg-white! text-brand-deep shadow-xl shadow-brand-deep/30;
+}

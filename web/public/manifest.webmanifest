@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "IR Soluciones",
+  "short_name": "IR Soluciones",
+  "description": "Pedí servicios para tu hogar, empresa o inmobiliaria.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f5f7fc",
+  "theme_color": "#0a2e8a",
+  "lang": "es-AR",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "shortcuts": [
+    { "name": "Pedir un servicio", "url": "/servicios", "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Mis pedidos", "url": "/pedidos", "icons": [{ "src": "/brand/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

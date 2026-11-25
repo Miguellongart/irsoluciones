@@ -1,0 +1,9 @@
+# Archivos del cliente (fotos, documentos) y exportaciones: no van al repositorio.
+/*.jpg
+/*.jpeg
+/*.png
+/*.pdf
+
+.DS_Store
+.env
+**/.claude/settings.local.json
