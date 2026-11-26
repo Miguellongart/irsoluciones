@@ -135,6 +135,7 @@
                 @endforeach
             </ul>
         </nav>
+        <x-social-links class="mt-8" />
         <div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
             <p>© {{ date('Y') }} {{ config('irsoluciones.name') }}</p>
             <div class="flex flex-wrap gap-x-4 gap-y-2">
@@ -146,6 +147,8 @@
             </div>
         </div>
     </footer>
+
+    <x-whatsapp-float />
 
     {{-- Barra de navegación inferior (celular) --}}
     <nav class="pb-safe fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/95 backdrop-blur md:hidden" aria-label="Principal">

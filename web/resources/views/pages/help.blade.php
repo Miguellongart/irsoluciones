@@ -13,8 +13,8 @@
         <section class="card space-y-3 p-4">
             <h2 class="font-display text-base font-bold">Contacto</h2>
             @if ($whatsapp)
-                <a href="{{ \App\Support\WhatsApp::link($whatsapp, 'Hola, tengo una consulta.') }}" target="_blank" rel="noopener" class="btn-whatsapp w-full">
-                    <x-heroicon-o-chat-bubble-left-right class="size-5" /> Escribinos por WhatsApp
+                <a href="{{ \App\Support\WhatsApp::link($whatsapp, (string) config('irsoluciones.whatsapp_message')) }}" target="_blank" rel="noopener" class="btn-whatsapp w-full">
+                    <x-brand-icon name="whatsapp" class="size-5" /> Escribinos por WhatsApp
                 </a>
             @endif
             @if ($email)
@@ -31,6 +31,12 @@
             @endif
             @if (config('irsoluciones.coverage'))
                 <p class="text-sm text-muted"><strong class="text-ink">Zonas de cobertura:</strong> {{ config('irsoluciones.coverage') }}</p>
+            @endif
+            @if (config('irsoluciones.socials'))
+                <div class="border-t border-line pt-3">
+                    <p class="text-sm font-semibold text-ink">Seguinos</p>
+                    <x-social-links tone="brand" class="mt-2" />
+                </div>
             @endif
         </section>
 

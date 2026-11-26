@@ -28,6 +28,8 @@ class BootstrapController extends Controller
                     'name' => config('irsoluciones.name'),
                     'tagline' => config('irsoluciones.tagline'),
                     'whatsapp' => config('irsoluciones.whatsapp') ?: null,
+                    'whatsapp_message' => config('irsoluciones.whatsapp_message') ?: null,
+                    'socials' => (object) config('irsoluciones.socials', []),
                     'email' => config('irsoluciones.email') ?: null,
                     'coverage' => config('irsoluciones.coverage') ?: null,
                     'hours' => config('irsoluciones.hours') ?: null,

@@ -118,6 +118,7 @@ php artisan shield:super-admin    # darle el rol Administración
 ```
 
 - **Apache:** VirtualHost en `/etc/apache2/sites-available/irsoluciones.conf` con `DocumentRoot /var/www/html/irsoluciones/web/public` y `AllowOverride All` (la compresión y caché ya están en `public/.htaccess`); `sudo a2enmod rewrite headers deflate expires && sudo a2ensite irsoluciones.conf && sudo systemctl reload apache2`, y HTTPS con `sudo certbot --apache -d tudominio.com.ar -d www.tudominio.com.ar`. Con Nginx: `root /var/www/html/irsoluciones/web/public;` y `certbot --nginx` (bloques de la sección 5).
+- **Lectura de PDF** para «Catálogo → Importar listado»: `sudo apt install -y poppler-utils` (instala `pdftotext`). Sin esto, Excel, CSV y texto pegado funcionan igual.
 - **Cron** del usuario que despliega: `* * * * * cd /var/www/html/irsoluciones/web && php artisan schedule:run >> /dev/null 2>&1`.
 - **Permisos sin contraseña** para que el script ajuste carpetas y recargue PHP (en `/etc/sudoers.d/irsoluciones`, cambiando `deploy` por el usuario):
   `deploy ALL=(root) NOPASSWD: /usr/bin/chown, /usr/bin/chmod, /usr/bin/systemctl reload php8.3-fpm`

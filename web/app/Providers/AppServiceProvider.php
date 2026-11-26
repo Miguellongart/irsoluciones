@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\BusinessInfo;
 use App\Support\LoginProtection;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
@@ -32,6 +33,9 @@ class AppServiceProvider extends ServiceProvider
         // Web, panel y Livewire: frena bots y consultas masivas sin molestar a una persona navegando.
         // Con sesión iniciada cuenta por usuario, así varios operadores en la misma oficina no se bloquean entre sí.
         RateLimiter::for('web', fn (Request $request): Limit => Limit::perMinute(300)->by($request->user()?->id ? 'user:'.$request->user()->id : 'ip:'.$request->ip()));
+
+        // WhatsApp, contacto y redes editados desde el panel pisan a los del .env.
+        BusinessInfo::apply();
 
         Event::listen(Failed::class, [LoginProtection::class, 'recordFailure']);
         Event::listen(Login::class, [LoginProtection::class, 'recordLogin']);

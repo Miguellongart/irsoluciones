@@ -28,6 +28,9 @@ export type Bootstrap = {
     name: string;
     tagline: string;
     whatsapp: string | null;
+    whatsapp_message: string | null;
+    /** Redes cargadas en el panel: { instagram: url, facebook: url, … } */
+    socials: Partial<Record<'instagram' | 'facebook' | 'tiktok' | 'youtube' | 'linkedin' | 'x', string>>;
     email: string | null;
     coverage: string | null;
     hours: string | null;

@@ -7,12 +7,33 @@ import { Body, Button, Card, Heading } from '@/components/ui';
 import { useStore } from '@/lib/store';
 import { colors, fonts } from '@/lib/theme';
 
+type SocialNetwork = 'instagram' | 'facebook' | 'tiktok' | 'youtube' | 'linkedin' | 'x';
+
+const SOCIAL_ICONS: Record<SocialNetwork, keyof typeof Ionicons.glyphMap> = {
+  instagram: 'logo-instagram',
+  facebook: 'logo-facebook',
+  tiktok: 'logo-tiktok',
+  youtube: 'logo-youtube',
+  linkedin: 'logo-linkedin',
+  x: 'logo-x',
+};
+
+const SOCIAL_LABELS: Record<SocialNetwork, string> = {
+  instagram: 'Instagram',
+  facebook: 'Facebook',
+  tiktok: 'TikTok',
+  youtube: 'YouTube',
+  linkedin: 'LinkedIn',
+  x: 'X',
+};
+
 /** Mismo contenido que /ayuda en la web. Las preguntas llegan de la API (una sola fuente). */
 export default function HelpScreen() {
   const { bootstrap } = useStore();
   const [open, setOpen] = useState<number | null>(null);
   const business = bootstrap?.business;
   const name = business?.name ?? 'IR Soluciones';
+  const socials = Object.entries(business?.socials ?? {}).filter((entry): entry is [SocialNetwork, string] => Boolean(entry[1]) && entry[0] in SOCIAL_ICONS);
 
   return (
     <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
@@ -23,7 +44,7 @@ export default function HelpScreen() {
             variant="whatsapp"
             icon="logo-whatsapp"
             label="Escribinos por WhatsApp"
-            onPress={() => Linking.openURL(`https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola, tengo una consulta.')}`)}
+            onPress={() => Linking.openURL(`https://wa.me/${business.whatsapp}?text=${encodeURIComponent(business.whatsapp_message ?? 'Hola, tengo una consulta.')}`)}
           />
         ) : null}
         {business?.email ? <Button variant="secondary" icon="mail-outline" label={business.email} onPress={() => Linking.openURL(`mailto:${business.email}`)} /> : null}
@@ -35,6 +56,23 @@ export default function HelpScreen() {
         ) : null}
         {business?.hours ? <Body muted style={{ fontSize: 14 }}><Text style={{ fontFamily: fonts.semibold, color: colors.ink }}>Horario de atención: </Text>{business.hours}</Body> : null}
         {business?.coverage ? <Body muted style={{ fontSize: 14 }}><Text style={{ fontFamily: fonts.semibold, color: colors.ink }}>Zonas de cobertura: </Text>{business.coverage}</Body> : null}
+        {socials.length > 0 ? (
+          <View style={{ gap: 8, borderTopWidth: 1, borderTopColor: colors.line, paddingTop: 12 }}>
+            <Text style={{ fontFamily: fonts.semibold, fontSize: 14, color: colors.ink }}>Seguinos</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+              {socials.map(([network, url]) => (
+                <Pressable
+                  key={network}
+                  accessibilityRole="link"
+                  accessibilityLabel={SOCIAL_LABELS[network]}
+                  onPress={() => Linking.openURL(url)}
+                  style={{ width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface }}>
+                  <Ionicons name={SOCIAL_ICONS[network]} size={22} color={colors.brandDeep} />
+                </Pressable>
+              ))}
+            </View>
+          </View>
+        ) : null}
       </Card>
 
       <View style={{ backgroundColor: colors.warningBg, borderRadius: 24, padding: 16, gap: 10 }}>
