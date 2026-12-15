@@ -9,10 +9,10 @@ use App\Models\Provider;
 use App\Models\RequestPhoto;
 use App\Models\ServiceRequest;
 use App\Models\User;
+use App\Support\LoginProtection;
 use Database\Seeders\CatalogSeeder;
 use Database\Seeders\RolesSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use App\Support\LoginProtection;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
@@ -174,5 +174,28 @@ class SecurityTest extends TestCase
         }
 
         $this->get('/ayuda')->assertStatus(429);
+    }
+
+    public function test_admin_panel_pages_are_throttled_too(): void
+    {
+        for ($i = 0; $i < 300; $i++) {
+            RateLimiter::hit(md5('web'.'ip:127.0.0.1'));
+        }
+
+        $this->get('/admin/login')->assertStatus(429);
+    }
+
+    public function test_rate_limits_do_not_use_the_database_cache(): void
+    {
+        config(['cache.default' => 'database']);
+        $this->app->forgetInstance(\Illuminate\Cache\RateLimiter::class);
+        $this->app->forgetInstance('cache');
+        $this->app->forgetInstance('cache.store');
+        RateLimiter::clearResolvedInstances();
+
+        RateLimiter::hit('prueba-flood');
+
+        $this->assertSame(1, RateLimiter::attempts('prueba-flood'));
+        $this->assertDatabaseCount('cache', 0);
     }
 }

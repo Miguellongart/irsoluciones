@@ -109,6 +109,20 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Rate Limiter Store
+    |--------------------------------------------------------------------------
+    |
+    | Store de los límites de peticiones (throttle) y del bloqueo de cuentas por
+    | intentos fallidos. Va aparte de la caché general: con "database" cada
+    | petición contada sería una escritura en MySQL, y en un flood el propio
+    | límite cargaría la base que tiene que proteger.
+    |
+    */
+
+    'limiter' => env('CACHE_LIMITER_STORE', 'file'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Cache Key Prefix
     |--------------------------------------------------------------------------
     |
